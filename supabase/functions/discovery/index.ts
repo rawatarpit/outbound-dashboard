@@ -20,7 +20,7 @@ Deno.serve(async (req)=>{
     }
     const { supabase, clientId } = auth;
     const url = new URL(req.url);
-    const path = url.pathname.replace("/discovery", "");
+    const path = url.pathname.replace(/^\/functions\/v1/, "").replace("/discovery", "");
     const brandIdMatch = path.match(/^\/([^/]+)/);
     const brandId = brandIdMatch ? brandIdMatch[1] : null;
     if (brandId) {

@@ -18,7 +18,7 @@ Deno.serve(async (req)=>{
     }
     const { supabase, member, clientId } = auth;
     const url = new URL(req.url);
-    const path = url.pathname.replace("/templates", "");
+    const path = url.pathname.replace(/^\/functions\/v1/, "").replace("/templates", "");
     if (path === "/" || path === "") {
       if (req.method === "GET") {
         const { data, error } = await supabase.from("email_templates").select("id, client_id, name, subject, category, is_active, created_at, updated_at").eq("client_id", clientId).order("created_at", {

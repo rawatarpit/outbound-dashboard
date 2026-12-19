@@ -18,7 +18,7 @@ Deno.serve(async (req)=>{
     }
     const { supabase, member, clientId } = auth;
     const url = new URL(req.url);
-    const path = url.pathname.replace("/webhooks", "");
+    const path = url.pathname.replace(/^\/functions\/v1/, "").replace("/webhooks", "");
     if (path === "/" || path === "") {
       if (req.method === "GET") {
         const { data, error } = await supabase.from("client_webhooks").select("id, client_id, name, url, events, is_active, created_at, last_triggered_at").eq("client_id", clientId);

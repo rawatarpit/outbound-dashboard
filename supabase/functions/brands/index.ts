@@ -20,7 +20,7 @@ Deno.serve(async (req)=>{
     }
     const { supabase, clientId } = auth;
     const url = new URL(req.url);
-    const path = url.pathname.replace("/brands", "");
+    const path = url.pathname.replace(/^\/functions\/v1/, "").replace("/brands", "");
     if (path === "/" || path === "") {
       if (req.method === "GET") {
         const { data, error } = await supabase.from("brand_profiles").select("id, client_id, brand_name, product, created_at, updated_at, is_active, is_paused, discovery_enabled, outbound_enabled, transport_mode, provider, sending_domain, daily_send_limit, hourly_send_limit, discovery_daily_limit, deliverability_score").eq("client_id", clientId).order("created_at", {

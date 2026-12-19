@@ -10,7 +10,7 @@ Deno.serve(async (req)=>{
   });
   try {
     const url = new URL(req.url);
-    const path = url.pathname.replace("/system", "");
+    const path = url.pathname.replace(/^\/functions\/v1/, "").replace("/system", "");
     if (path === "/health" || path === "/health/") {
       return new Response(JSON.stringify({
         status: "ok",

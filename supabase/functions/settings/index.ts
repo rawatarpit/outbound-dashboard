@@ -60,12 +60,12 @@ Deno.serve(async (req)=>{
     }
     const { supabase, member } = auth;
     const url = new URL(req.url);
-    const path = url.pathname.replace("/settings", "");
+    const path = url.pathname.replace(/^\/functions\/v1/, "").replace("/settings", "");
     if ((path === "/" || path === "") && req.method === "GET") {
         const { data: settings } = await supabase.from("client_settings").select("client_id, llm_provider, llm_model, llm_api_key, smtp_host, smtp_port, smtp_secure, smtp_email, smtp_password, smtp_from_name, smtp_from_email, imap_host, imap_port, imap_secure, imap_email, imap_password, email_provider, provider_api_key, sending_domain, imap_enabled, created_at, updated_at").eq("client_id", member.client_id).maybeSingle();
         return new Response(JSON.stringify(settings || {
-        llm_provider: "ollama",
-        llm_model: "llama3:8b"
+        llm_provider: "openai",
+        llm_model: "gpt-4o-mini"
       }), {
         status: 200,
         headers: {
@@ -142,8 +142,8 @@ Deno.serve(async (req)=>{
       if (req.method === "GET") {
       const { data: settings } = await supabase.from("client_settings").select("client_id, llm_provider, llm_model, llm_api_key, created_at, updated_at").eq("client_id", member.client_id).maybeSingle();
         return new Response(JSON.stringify(settings || {
-          llm_provider: "ollama",
-          llm_model: "llama3:8b"
+          llm_provider: "openai",
+          llm_model: "gpt-4o-mini"
         }), {
           status: 200,
           headers: {

@@ -26,7 +26,7 @@ Deno.serve(async (req)=>{
       clientId
     };
     const url = new URL(req.url);
-    const path = url.pathname.replace("/clients", "");
+    const path = url.pathname.replace(/^\/functions\/v1/, "").replace("/clients", "");
     if (path === "/" || path === "") {
       if (req.method === "GET") {
         const { data, error } = await supabase.from("clients").select("id, name, slug, owner_email, owner_name, created_at, updated_at, plan, is_active, is_paused, subscription_status, stripe_customer_id, logo_url, website, phone, daily_send_limit, hourly_send_limit, leads_limit, contacts_limit").eq("id", authContext.clientId).single();

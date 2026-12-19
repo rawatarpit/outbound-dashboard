@@ -20,7 +20,7 @@ Deno.serve(async (req)=>{
     }
     const { supabase, member, clientId } = auth;
     const url = new URL(req.url);
-    const path = url.pathname.replace("/workers", "");
+    const path = url.pathname.replace(/^\/functions\/v1/, "").replace("/workers", "");
     // GET /workers/status - Get worker status
     if (path === "/status" || path === "/status/") {
       if (req.method === "GET") {
